@@ -1,0 +1,356 @@
+@import "tailwindcss";
+
+@theme {
+  /* Fonts */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+
+  /* Colors */
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-dim: var(--primary-dim);
+  --color-primary-dark: #991b1b;
+
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-secondary: var(--surface-secondary);
+
+  --color-text-main: var(--text-main);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+
+  --color-border: var(--border);
+
+  --color-success: var(--success);
+  --color-error: var(--error);
+  --color-warning: var(--warning);
+
+  /* Radius */
+  --radius-2xl: 24px;
+  --radius-3xl: 32px;
+  --radius-4xl: 40px;
+  --radius-pill: 9999px;
+
+  /* Shadows */
+  --shadow-premium: 0 20px 40px -15px rgba(0, 0, 0, 0.1);
+  --shadow-glow: 0 0 56px -14px rgba(199, 61, 92, 0.22);
+  --shadow-glass-inset: inset 0 0 20px rgba(255, 255, 255, 0.5);
+
+  /* Animations */
+  --animate-fade-in: fadeIn 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  --animate-slide-up: slideUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  --animate-float: float 4s ease-in-out infinite;
+  --animate-shine: shine 8s linear infinite;
+
+  @keyframes fadeIn {
+    0% {
+      opacity: 0;
+    }
+
+    100% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideUp {
+    0% {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes float {
+
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  @keyframes marquee {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes spin-border {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+
+  @keyframes shimmer {
+    0% { left: -100%; }
+    60%, 100% { left: 150%; }
+  }
+
+  @keyframes shine {
+    0% {
+      background-position: 200% center;
+    }
+
+    100% {
+      background-position: -200% center;
+    }
+  }
+}
+
+.animate-marquee {
+  animation: marquee 50s linear infinite;
+}
+
+/* Spinning border button */
+.compare-btn-spinner {
+  animation: spin-border 3s linear infinite;
+}
+.compare-btn-wrapper:hover .compare-btn-spinner {
+  animation: spin-border 0.55s linear infinite;
+}
+
+/* Glow pulse */
+.compare-btn-glow {
+  animation: glow-pulse 2.4s ease-in-out infinite;
+}
+.compare-btn-wrapper:hover + .compare-btn-glow,
+.compare-btn-outer:hover .compare-btn-glow {
+  animation: glow-pulse-strong 1.2s ease-in-out infinite;
+}
+
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0.32; transform: translateY(5px) scaleX(0.78) scaleY(0.6); }
+  50%       { opacity: 0.48; transform: translateY(8px) scaleX(0.82) scaleY(0.65); }
+}
+@keyframes glow-pulse-strong {
+  0%, 100% { opacity: 0.55; transform: translateY(6px) scaleX(0.85) scaleY(0.65); }
+  50%       { opacity: 0.75; transform: translateY(10px) scaleX(0.9) scaleY(0.7); }
+}
+:root {
+  /* Perfect Look — строгая чёрно-красная тема */
+  --primary: #ff0000;
+  --primary-hover: #cc0000;
+  --primary-dim: rgba(255, 0, 0, 0.15);
+  --color-primary-rgb: 255, 0, 0;
+
+  --background: #000000;
+  --surface: #111111;
+  --surface-secondary: #1a1a1a;
+
+  --text-main: #ffffff;
+  --text-secondary: #aaaaaa;
+  --text-muted: #777777;
+
+  --border: #333333;
+  --border-light: #444444;
+
+  --success: #22c55e;
+  --error: #f87171;
+  --warning: #fbbf24;
+
+  --container-width: 1440px;
+  --header-height: 80px;
+
+  /* Loaded via generic layout.tsx as variables */
+  /* --font-inter & --font-montserrat are injected by Next.js */
+}
+
+@layer base {
+  html,
+  body {
+    overflow-x: hidden;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--text-main);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.028'/%3E%3C/svg%3E");
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+    @apply font-bold tracking-tight;
+  }
+}
+
+@layer components {
+  .container {
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 0 24px;
+    width: 100%;
+  }
+
+  /* Premium Glassmorphism */
+  .glass {
+    @apply bg-zinc-900/75 backdrop-blur-xl border border-white/10 shadow-lg shadow-black/20;
+  }
+
+  .glass-dark {
+    @apply bg-black/70 backdrop-blur-xl border border-white/10 shadow-lg;
+  }
+
+  .glass-card {
+    background: linear-gradient(145deg, rgba(39, 39, 42, 0.95) 0%, rgba(24, 24, 27, 0.85) 100%);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+  }
+
+  /* Hide Scrollbar */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    background: linear-gradient(135deg, var(--text-main) 0%, var(--text-secondary) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .text-gradient-primary {
+    background: linear-gradient(135deg, #ff6b6b 0%, #ff0000 50%, #990000 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .hover-lift-3d {
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+
+  .hover-lift-3d:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.45), 0 10px 28px -12px rgba(199, 61, 92, 0.18);
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+/* HTML Description Styles */
+.product-description-markdown h1,
+.product-description-markdown h2,
+.product-description-markdown h3,
+.product-description-markdown h4 {
+  color: var(--text-main);
+  margin-top: 1.5em;
+  margin-bottom: 0.5em;
+  font-family: var(--font-heading);
+  font-weight: 700;
+}
+
+.product-description-markdown h2 { font-size: 1.5rem; }
+.product-description-markdown h3 { font-size: 1.25rem; }
+
+.product-description-markdown p {
+  margin-top: 0;
+  margin-bottom: 1em;
+  line-height: 1.6;
+}
+
+.product-description-markdown ul {
+  list-style-type: disc;
+  padding-left: 1.5em;
+  margin-bottom: 1em;
+}
+
+.product-description-markdown ol {
+  list-style-type: decimal;
+  padding-left: 1.5em;
+  margin-bottom: 1em;
+}
+
+.product-description-markdown li {
+  margin-bottom: 0.5em;
+}
+
+.product-description-markdown strong,
+.product-description-markdown b {
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.product-description-markdown img {
+  max-width: 100%;
+  height: auto;
+}
+
+.product-description-markdown table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  margin-bottom: 1em;
+}
+
+.product-description-markdown th,
+.product-description-markdown td {
+  padding: 0.5em 0.75em;
+  border: 1px solid var(--border);
+  text-align: left;
+}
+
+.product-description-markdown pre {
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3f3f46;
+  border-radius: 99px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+  transition: background 0.2s;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #ff0000;
+}
+
+/* Selection */
+::selection {
+  background: rgba(255, 0, 0, 0.35);
+  color: #ffffff;
+}
+
+/* Force horizontal overflow hidden — override Preflight/other styles */
+html,
+body {
+  overflow-x: hidden !important;
+}

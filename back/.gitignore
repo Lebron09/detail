@@ -1,0 +1,46 @@
+# Compiled output
+/dist
+/build
+
+# Dependencies
+/node_modules
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+.pnpm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+.idea
+.vscode
+*.sublime-project
+*.sublime-workspace
+
+# Environment variables
+.env
+.env.production
+.env.development
+.env.test
+
+# Prisma
+/prisma/*.db
+/prisma/*.db-journal
+
+# Testing
+/coverage
+/test/e2e/jest-e2e.json
+
+# Docker
+docker-compose.override.yml
+
+# Secrets & token files
+amocrm_token.json
+*.token.json
+
+# Debug scripts
+check_db.ts
+check_count.ts

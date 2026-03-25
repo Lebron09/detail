@@ -1,0 +1,213 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  password  String
+  name      String
+  phone     String?
+  role      Role     @default(USER)
+  hashedRefreshToken String?
+  addresses Address[]
+  orders    Order[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Address {
+  id        Int     @id @default(autoincrement())
+  city      String
+  street    String
+  building  String
+  apartment String?
+  isDefault Boolean @default(false)
+  userId    Int
+  user      User    @relation(fields: [userId], references: [id])
+}
+
+model Product {
+  id          Int      @id @default(autoincrement())
+  title       String
+  price       Decimal
+  oldPrice    Decimal?
+  discount    Int?
+  image       String
+  images      String[]
+  productCode String   @unique
+  zoomosId    String?  @unique
+  rating      Decimal  @default(0)
+  reviewCount Int      @default(0)
+  inStock     Boolean  @default(true)
+  isHit       Boolean  @default(false)
+  isNew       Boolean  @default(false)
+  specs       Json
+  brand       String?  // Denormalized from specs.brand for sorting/filtering
+  description String?
+  categoryId  Int
+  category    Category @relation(fields: [categoryId], references: [id])
+  groupId     String?  // Identifier to group variants (e.g. "iphone-15-pro")
+  isMainVariant Boolean @default(true) // Show this product in catalog list
+  watermarkProcessedAt DateTime? // When all product images had watermark removed
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  orderItems  OrderItem[]
+  addonGroups AddonGroup[]
+
+  complementaryProducts Product[] @relation("ComplementaryProducts")
+  complementaryTo       Product[] @relation("ComplementaryProducts")
+}
+
+model Category {
+  id          Int          @id @default(autoincrement())
+  name        String       @unique
+  image       String?
+  icon        String?
+  order       Int          @default(0)
+  isActive    Boolean      @default(true)
+  isPopular   Boolean      @default(false)
+  products    Product[]
+  addonGroups AddonGroup[]
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+}
+
+model Order {
+  id        Int         @id @default(autoincrement())
+  userId    Int?
+  user      User?       @relation(fields: [userId], references: [id])
+  amocrmId  Int?        @unique
+  guestName String?
+  guestPhone String?
+  guestEmail String?
+  items     OrderItem[]
+  status    OrderStatus @default(PENDING)
+  total     Decimal
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+}
+
+model OrderItem {
+  id        Int     @id @default(autoincrement())
+  orderId   Int
+  order     Order   @relation(fields: [orderId], references: [id])
+  productId Int
+  product   Product @relation(fields: [productId], references: [id])
+  quantity  Int
+  price     Decimal
+  addons    Json?   // To store snapshot of selected addons for a product
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum OrderStatus {
+  PENDING
+  PROCESSING
+  SHIPPED
+  DELIVERED
+  CANCELLED
+}
+
+model Setting {
+  key         String   @id @unique
+  value       String
+  description String?
+  updatedAt   DateTime @updatedAt
+}
+
+model Promo {
+  id          Int       @id @default(autoincrement())
+  title       String
+  description String?
+  image       String
+  link        String?
+  gradient    String?
+  badge       String?
+  imagePositionX Int @default(80)
+  imagePositionY Int @default(50)
+  isActive    Boolean   @default(true)
+  startDate   DateTime?
+  endDate     DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+enum AddonDisplayType {
+  ACCORDION
+  CHIPS
+}
+
+model AddonGroup {
+  id          Int           @id @default(autoincrement())
+  title       String
+  type        AddonType     @default(SINGLE_CHOICE)
+  displayType AddonDisplayType @default(ACCORDION)
+  isRequired  Boolean       @default(false) // e.g., if a warranty MUST be chosen
+  isActive    Boolean       @default(true)
+  order       Int           @default(0)
+  categories  Category[]
+  products    Product[]
+  options     AddonOption[]
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+}
+
+model AddonOption {
+  id          Int        @id @default(autoincrement())
+  groupId     Int
+  group       AddonGroup @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  title       String
+  description String?
+  priceType   PriceType  @default(FIXED)
+  priceValue  Decimal    @default(0) // Fixed price amount or percentage (e.g. 15 = 15%)
+  isDefault   Boolean    @default(false) // e.g. "Base warranty" is selected by default
+  isRecommended Boolean  @default(false) // Shows "Популярный" badge on the card
+  isActive    Boolean    @default(true)
+  order       Int        @default(0)
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+}
+
+enum AddonType {
+  SINGLE_CHOICE
+  MULTIPLE_CHOICE
+}
+
+enum PriceType {
+  FIXED
+  PERCENTAGE
+}
+
+model WarrantyGroup {
+  id        Int            @id @default(autoincrement())
+  title     String
+  isActive  Boolean        @default(true)
+  order     Int            @default(0)
+  items     WarrantyItem[]
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+}
+
+model WarrantyItem {
+  id          Int           @id @default(autoincrement())
+  groupId     Int
+  group       WarrantyGroup @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  title       String
+  description String?       // Can store bullet points separated by newline, or text
+  priceText   String?       // E.g., "+827,82 BYN" or "Бесплатно"
+  isPopular   Boolean       @default(false)
+  isActive    Boolean       @default(true)
+  order       Int           @default(0)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+}
+
