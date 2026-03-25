@@ -1,0 +1,10 @@
+.DS_Store
+.cursor
+.vscode
+node_modules
+dist
+build
+.env
+.env.local
+.env.development
+.env.production
